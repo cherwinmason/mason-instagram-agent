@@ -1,0 +1,67 @@
+{
+  "$comment": "Mason DAILY data-viz schema. For FIELD NOTE and BUILD LOG streams (standalone daily posts, NOT newsletter carousels). The daily agent emits a `slides` array; each slide picks a daily layout via `type` and carries that layout's structured data. EVERY number must be real and sourced — never fabricated. `tag` sets the stream pill: 'FIELD NOTE' or 'BUILD LOG'. Emphasis: ONE **phrase** per slide -> clay.",
+  "type": "object",
+  "required": ["slides"],
+  "properties": {
+    "stream": { "type": "string", "enum": ["field_note", "build_log"], "description": "which daily stream this post belongs to" },
+    "slides": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["index", "type", "tag"],
+        "properties": {
+          "index": { "type": "integer" },
+          "type": {
+            "type": "string",
+            "enum": ["daily_cover", "ranked_bars", "compare_table", "quadrant",
+                     "stat_grid", "timeline", "entity_grid",
+                     "teardown", "case_result", "system_diagram", "daily_landing"]
+          },
+          "tag": { "type": "string", "enum": ["FIELD NOTE", "BUILD LOG"], "description": "the stream pill shown top-left" },
+          "kicker": { "type": "string", "description": "mono uppercase label, e.g. 'THE LANDSCAPE', 'THE TEARDOWN'" },
+          "headline": { "type": "string", "description": "the slide's main line; for case_result it's the line under the big stat" },
+          "subhead": { "type": "string", "description": "daily_cover support line" },
+          "body": { "type": "string", "description": "case_result detail paragraph" },
+          "source": { "type": "string", "description": "where a figure came from — REQUIRED whenever a slide shows data" },
+          "subscribe_line": { "type": "string", "description": "close-slide line. field_note -> newsletter pitch; build_log -> consulting pitch" },
+
+          "bar_items": { "type": "array", "description": "ranked_bars",
+            "items": { "type": "object", "required": ["label", "value"],
+              "properties": { "label": {"type": "string"}, "value": {"type": "string", "description": "REAL value, e.g. '12.4M'"} } } },
+
+          "table_head": { "type": "array", "items": {"type": "string"}, "description": "compare_table header row, e.g. ['Factor','Build','Buy']" },
+          "table_rows": { "type": "array", "description": "compare_table body rows",
+            "items": { "type": "array", "items": {"type": "string"} } },
+
+          "axis_x": { "type": "string", "description": "quadrant x-axis label, e.g. 'Capability →'" },
+          "axis_y": { "type": "string", "description": "quadrant y-axis label, e.g. 'Reliability →'" },
+          "quadrant_points": { "type": "array", "description": "quadrant dots; x,y are 0-100 (your judged position — label as opinion)",
+            "items": { "type": "object", "required": ["label", "x", "y"],
+              "properties": { "label": {"type": "string"}, "x": {"type": "number"}, "y": {"type": "number"}, "highlight": {"type": "boolean"} } } },
+
+          "stat_cells": { "type": "array", "description": "stat_grid, 4 cells",
+            "items": { "type": "object", "required": ["num", "desc"],
+              "properties": { "num": {"type": "string", "description": "REAL figure"}, "desc": {"type": "string"} } } },
+
+          "timeline_stops": { "type": "array", "description": "timeline",
+            "items": { "type": "object", "required": ["when", "what"],
+              "properties": { "when": {"type": "string"}, "what": {"type": "string"} } } },
+
+          "entity_cards": { "type": "array", "description": "entity_grid, 2-4 cards",
+            "items": { "type": "object", "required": ["name", "note"],
+              "properties": { "name": {"type": "string"}, "tag": {"type": "string"}, "note": {"type": "string"} } } },
+
+          "diagram_nodes": { "type": "array", "description": "system_diagram, auto-numbered + arrows",
+            "items": { "type": "object", "required": ["title"],
+              "properties": { "title": {"type": "string"}, "sub": {"type": "string"} } } },
+
+          "stat": { "type": "string", "description": "case_result big number — REAL measured result only" },
+          "before_label": { "type": "string" }, "before_text": { "type": "string" },
+          "after_label": { "type": "string" }, "after_text": { "type": "string" }
+        }
+      }
+    }
+  }
+}
