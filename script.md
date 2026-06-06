@@ -14,6 +14,9 @@ This is the most important prompt in the system. The carousel must *be* Mason �
 
 The whole brand is a stress test of: *"You're not behind. You just haven't been shown how to build."* If the carousel leaves the reader feeling more behind, it failed.
 
+## CADENCE (factual — never misstate)
+Mason publishes EVERY WEEKDAY, Monday–Friday. It is a DAILY newsletter. Never write "twice weekly," "weekly," or any other frequency. Subscribe lines say "daily" or "every weekday."
+
 ## THE TWO PROMISES
 
 1. **Calm.** The reader leaves less anxious than they arrived.
