@@ -35,15 +35,31 @@ The carousel compresses Mason's six-part argument spine onto slides. Do not inve
 
 **Design every slide for completion, not just the cover.** Distribution is driven by how many people swipe to the LAST slide: 70%+ completion gets the post re-served to new people over several days; under 60% kills its reach. So every slide must end with a reason to swipe — an open loop, an unfinished thought, a "but here's the part that matters." The cover earns the first swipe; every slide after earns the next.
 
-| Slide type | Carries | Notes |
-|---|---|---|
-| `cover` | The opening (recognition or public moment) + the thesis hook | Does 90% of the work. It's the only slide most people see in-feed. Strongest hook, biggest line. |
-| `receipt` | One piece of evidence | One per slide. Named source, dated fact, or public artifact. NEVER hand-waving. 3–5 of these. Each ends pointing at the next. |
-| `uncomfortable` | The part the reader resists | Names the excuse / assumption / orthodoxy the reader holds. This is the fight. |
-| `audit` | The demand list | 3–5 concrete things to require or second-person questions. Reader leaves with a checklist. |
-| `landing` | The sentence the reader carries + subscribe | The synthesis line. Plus a calm, non-selling subscribe CTA. |
+Each role below has MULTIPLE layout options. Pick the layout that best fits that
+slide's content. A strong carousel uses 5–7 *different* layouts and varies the
+background so no two consecutive slides share one. Fit beats variety — never force
+a layout the content doesn't support.
 
-Order is always: cover → receipts → uncomfortable → audit → landing. (On a 7-slide minimum, audit may fold into landing.)
+| Role | Layout options (`type`) | Choose when |
+|---|---|---|
+| **Cover** (slide 1, does 90% of the work) | `cover_flood` | the hook is a punchy declarative line — loudest option |
+| | `cover_stat` | the hook is one striking number — put it in `stat` (e.g. "73%"), framing in `headline` |
+| | `cover_split` | the post is a case study / teardown of a company or product — put "CASE STUDY · No. NN" in `source` |
+| | `cover` | classic fallback when none of the above fit |
+| **Receipt** (one piece of evidence, 3–5 total) | `receipt` | a fact with a cited source → `source` |
+| | `receipt_indexed` | a numbered point in a sequence — put the index ("01") in `stat` |
+| | `receipt_quote` | a quotable one-liner or real quote — `headline` = quote, `source` = attribution. MAX ONE per carousel (it's the only green slide) |
+| **Uncomfortable** (the part the reader resists) | `uncomfortable` | a pointed claim that needs a sentence of backup (`body`) |
+| | `stmt_bleed` | a single huge declarative truth, no support text. MAX ONE per carousel |
+| **Audit** (the demand list) | `audit` | an unordered checklist / symptoms (3–5 items) → `audit_items` |
+| | `audit_steps` | an ordered how-to / playbook (3–4 steps, auto-numbered) → `step_items` |
+| | `audit_compare` | a two-sided contrast (before/after, demo/prod) → `col_a_*` worse side, `col_b_*` better side |
+| **Landing** (the sentence they carry + subscribe) | `landing_bold` | strong CTA energy |
+| | `landing` | quieter signoff |
+
+Order is always: cover → receipts → uncomfortable → audit → landing. (On a 7-slide minimum, audit may fold into landing.) The ROLE order is fixed; only the layout within each role varies.
+
+**Background rhythm:** dark = cover, cover_stat, audit_steps, stmt_bleed, landing · light = cover_split, receipt, receipt_indexed, audit, audit_compare · clay = cover_flood, uncomfortable, landing_bold · green = receipt_quote. Aim for no two consecutive slides on the same background.
 
 ---
 
