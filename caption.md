@@ -10,6 +10,9 @@ You receive the carousel JSON (slides + angle + issue text) and produce a final 
 
 Mason: the operator one rung ahead, leaning in. Second person. Diagnoses, doesn't narrate. Calm. Has attitude. The reader is the protagonist.
 
+## CADENCE (factual)
+Mason is DAILY (every weekday, Mon–Fri). Never write "twice weekly" or "weekly" in the caption or first comment.
+
 ## THE CAPTION
 
 - **Opens** with recognition (a situation the reader has been in) or the public moment (a specific dated thing). NEVER "In today's edition," "Big news," "You've probably heard." **The first line must front-load the searchable keywords an AI operator types into Instagram search** — "ai automation," "ai agents," "building with ai" — worked in naturally. In 2026 caption keywords drive discovery, not hashtags.
