@@ -1,7 +1,12 @@
 {
-  "$comment": "Mason carousel slide schema v2. The Script agent emits a `slides` array. Each slide picks ONE layout via `type`. render.py finds the template by id==type and fills only the fields that layout uses. Emphasis: wrap exactly ONE phrase per slide in **double asterisks** -> renders clay. Keep kickers in UPPERCASE mono style (e.g. 'THE ARGUMENT', 'PATTERN', 'TEARDOWN').",
+  "$comment": "Mason carousel slide schema v2. The Script agent emits a `slides` array. Each slide picks ONE layout via `type`. render.py finds the template by id==type and fills only the fields that layout uses. Emphasis: wrap exactly ONE phrase per slide in **double asterisks** -> renders clay. Keep kickers in UPPERCASE mono style (e.g. 'THE ARGUMENT', 'PATTERN', 'TEARDOWN'). CONTRACT: the model MUST emit caption, first_comment, and hashtags as top-level fields alongside slides \u2014 these are required, not optional.",
   "type": "object",
-  "required": ["slides"],
+  "required": [
+    "slides",
+    "caption",
+    "first_comment",
+    "hashtags"
+  ],
   "properties": {
     "slides": {
       "type": "array",
@@ -9,34 +14,116 @@
       "maxItems": 10,
       "items": {
         "type": "object",
-        "required": ["index", "type", "kicker"],
+        "required": [
+          "index",
+          "type",
+          "kicker"
+        ],
         "properties": {
-          "index": { "type": "integer", "description": "1-based order in the carousel" },
+          "index": {
+            "type": "integer",
+            "description": "1-based order in the carousel"
+          },
           "type": {
             "type": "string",
             "enum": [
-              "cover", "cover_flood", "cover_stat", "cover_split",
-              "receipt", "receipt_indexed", "receipt_quote",
-              "audit", "audit_compare", "audit_steps",
-              "uncomfortable", "stmt_bleed",
-              "landing", "landing_bold"
+              "cover",
+              "cover_flood",
+              "cover_stat",
+              "cover_split",
+              "receipt",
+              "receipt_indexed",
+              "receipt_quote",
+              "audit",
+              "audit_compare",
+              "audit_steps",
+              "uncomfortable",
+              "stmt_bleed",
+              "landing",
+              "landing_bold"
             ]
           },
-          "kicker":        { "type": "string", "description": "short mono uppercase label, e.g. 'THE ARGUMENT'" },
-          "headline":      { "type": "string", "description": "primary line. For receipt_quote this is the quote itself." },
-          "subhead":       { "type": "string", "description": "cover / cover_flood support line" },
-          "body":          { "type": "string", "description": "receipt / receipt_indexed / uncomfortable paragraph" },
-          "source":        { "type": "string", "description": "receipt source tag; cover_split case no.; receipt_quote attribution" },
-          "stat":          { "type": "string", "description": "the BIG element. cover_stat: a number like '73%'. receipt_indexed: an index like '01'." },
-          "subscribe_line":{ "type": "string", "description": "landing / landing_bold support line" },
-          "audit_items":   { "type": "array", "items": { "type": "string" }, "description": "audit: 3-5 dash-prefixed items" },
-          "step_items":    { "type": "array", "items": { "type": "string" }, "description": "audit_steps: 3-4 items, auto-numbered 01..0N" },
-          "col_a_label":   { "type": "string", "description": "audit_compare left column header (the 'bad'/before side)" },
-          "col_a_items":   { "type": "array", "items": { "type": "string" }, "description": "audit_compare left column, 3-5 short items" },
-          "col_b_label":   { "type": "string", "description": "audit_compare right column header (the 'good'/after side)" },
-          "col_b_items":   { "type": "array", "items": { "type": "string" }, "description": "audit_compare right column, 3-5 short items" }
+          "kicker": {
+            "type": "string",
+            "description": "short mono uppercase label, e.g. 'THE ARGUMENT'"
+          },
+          "headline": {
+            "type": "string",
+            "description": "primary line. For receipt_quote this is the quote itself."
+          },
+          "subhead": {
+            "type": "string",
+            "description": "cover / cover_flood support line"
+          },
+          "body": {
+            "type": "string",
+            "description": "receipt / receipt_indexed / uncomfortable paragraph"
+          },
+          "source": {
+            "type": "string",
+            "description": "receipt source tag; cover_split case no.; receipt_quote attribution"
+          },
+          "stat": {
+            "type": "string",
+            "description": "the BIG element. cover_stat: a number like '73%'. receipt_indexed: an index like '01'."
+          },
+          "subscribe_line": {
+            "type": "string",
+            "description": "landing / landing_bold support line"
+          },
+          "audit_items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "audit: 3-5 dash-prefixed items"
+          },
+          "step_items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "audit_steps: 3-4 items, auto-numbered 01..0N"
+          },
+          "col_a_label": {
+            "type": "string",
+            "description": "audit_compare left column header (the 'bad'/before side)"
+          },
+          "col_a_items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "audit_compare left column, 3-5 short items"
+          },
+          "col_b_label": {
+            "type": "string",
+            "description": "audit_compare right column header (the 'good'/after side)"
+          },
+          "col_b_items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "audit_compare right column, 3-5 short items"
+          }
         }
       }
+    },
+    "caption": {
+      "type": "string",
+      "description": "The Instagram caption. Opens with recognition or the public moment \u2014 front-load searchable AI-operator keywords ('ai automation','ai agents','building with ai') in the FIRST line for discovery, worked in naturally (no keyword-stuffing). Carries the core argument in a few short paragraphs, ends on the landing \u2014 NOT a CTA. The subscribe ask lives in first_comment, NEVER here. Under 125 words. Mason voice throughout. REQUIRED \u2014 always emit, never omit."
+    },
+    "first_comment": {
+      "type": "string",
+      "description": "The pinned first comment: the subscribe link plus one calm, non-selling line on why to read the full issue. The conversion ask lives HERE, kept out of the caption so the caption stays editorial. REQUIRED."
+    },
+    "hashtags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "3-5 lowercase, operator/AI-build-relevant tags, no hype tags. e.g. #aiagents #aiautomation #buildwithai #opsleaders. REQUIRED."
     }
   }
 }
