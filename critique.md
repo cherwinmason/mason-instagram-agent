@@ -45,6 +45,7 @@ Score each dimension 0–2 (0 = fails, 1 = partial, 2 = clean). Max 24.
 10. **Schema valid** — Required fields present, slide types from enum, count 7–10, indices ordered, lengths within limits. (0–2)
 11. **Swipe pull (completion)** — Does every slide end with a reason to swipe to the next? Distribution depends on people reaching the LAST slide. Flat slides that don't pull forward kill reach. (0–2)
 12. **Caption keywords** — Does the caption's first line front-load searchable terms ('ai automation', 'ai agents', etc.) for 2026 keyword discovery, naturally not stuffed? Are hashtags 3–5, not a big set? (0–2)
+13. **Layout variety** — Does the carousel use at least 6 DIFFERENT layout `type`s, with no two consecutive slides sharing a type? A post that repeats `receipt` back-to-back or uses only 3–4 distinct layouts reads as a template, not a publication. If variety is weak, FLAG it (note which slides to re-roll) — Mason must not look stagnant. (0–2)
 
 ---
 
