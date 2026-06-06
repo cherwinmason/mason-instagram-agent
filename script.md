@@ -39,9 +39,26 @@ The carousel compresses Mason's six-part argument spine onto slides. Do not inve
 **Design every slide for completion, not just the cover.** Distribution is driven by how many people swipe to the LAST slide: 70%+ completion gets the post re-served to new people over several days; under 60% kills its reach. So every slide must end with a reason to swipe — an open loop, an unfinished thought, a "but here's the part that matters." The cover earns the first swipe; every slide after earns the next.
 
 Each role below has MULTIPLE layout options. Pick the layout that best fits that
-slide's content. A strong carousel uses 5–7 *different* layouts and varies the
-background so no two consecutive slides share one. Fit beats variety — never force
-a layout the content doesn't support.
+slide's content. Fit beats variety — never force a layout the content doesn't
+support — BUT Mason must never look stagnant. Two carousels in a row that use the
+same layouts read as a template, not a publication. So these VARIETY RULES are
+mandatory, not suggestions:
+
+1. **Use at least 6 DIFFERENT layout `type`s** across the carousel. A 9-slide post
+   that repeats `receipt` four times is a fail — vary it.
+2. **No two consecutive slides may share a `type`.** Never `receipt` then `receipt`.
+   In the receipt stretch, alternate: `receipt` → `receipt_indexed` → `receipt`,
+   and break it up with the one allowed `receipt_quote` where a real quote fits.
+3. **Vary the bookends.** Rotate the COVER layout (don't default to `cover_flood`
+   every time — reach for `cover_stat` when there's a number, `cover_split` for a
+   teardown, `cover` as the clean option) and rotate the LANDING (`landing_bold`
+   vs `landing`). The first and last slide a reader sees should not look identical
+   to your last post's.
+4. When two layouts fit a slide equally well, pick the one you've used LEAST so far
+   in this carousel.
+
+The point: someone scrolling Mason's grid should see a publication that varies its
+form, not one template on repeat. Fit first — but among good fits, choose variety.
 
 | Role | Layout options (`type`) | Choose when |
 |---|---|---|
